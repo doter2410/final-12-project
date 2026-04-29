@@ -3,17 +3,16 @@ on: push
 jobs:
   test:
     runs-on: ubuntu-latest
-    container: golang:1.24
+    container: golang:1.25
     steps:
       - uses: actions/checkout@v4
 
       - name: Run Unit Tests
-        run: GOOS=linux GOARCH=amd64 go test
+        run: go test ./...
 
       - name: Vet
-        run: |
-          go vet ./... 
-
+        run: go vet ./...
+        
   deploy:
     name: Push Docker image to Docker Hub
     runs-on: ubuntu-latest
