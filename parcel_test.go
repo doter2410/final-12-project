@@ -26,6 +26,9 @@ func getTestParcel() Parcel {
 		Address:   "test",
 		CreatedAt: time.Now().UTC().Format(time.RFC3339),
 	}
+
+
+	
 }
 
 // TestAddGetDelete проверяет добавление, получение и удаление посылки
